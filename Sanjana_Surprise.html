@@ -1,0 +1,388 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Just For Sanjana ❤️</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #ffd6e8, #fff0f6);
+    color: #7b2348;
+}
+
+/* Main screen */
+
+.container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.card {
+    width: min(90%, 600px);
+    padding: 45px 25px;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.85);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+}
+
+.emoji {
+    font-size: 70px;
+    animation: heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat {
+
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+}
+
+h1 {
+    font-size: 42px;
+    margin: 15px 0;
+}
+
+.question {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 25px 0;
+}
+
+.buttons {
+    position: relative;
+    height: 100px;
+    margin-top: 20px;
+}
+
+button {
+    border: none;
+    border-radius: 30px;
+    padding: 15px 35px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+#yes {
+    background: #ff3f78;
+    color: white;
+    margin-right: 15px;
+}
+
+#yes:hover {
+    transform: scale(1.1);
+}
+
+#no {
+    background: #eeeeee;
+    color: #555;
+    position: absolute;
+}
+
+/* Final message */
+
+#finalScreen {
+    display: none;
+}
+
+.love {
+    font-size: 65px;
+    font-weight: bold;
+    color: #ff174f;
+    animation: pop 1s ease;
+}
+
+.message {
+    font-size: 23px;
+    line-height: 1.6;
+}
+
+@keyframes pop {
+
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    70% {
+        transform: scale(1.15);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+}
+
+/* Floating hearts */
+
+.heart {
+    position: fixed;
+    bottom: -50px;
+    font-size: 30px;
+    pointer-events: none;
+    animation: floatUp 5s linear forwards;
+}
+
+@keyframes floatUp {
+
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh)
+                   rotate(360deg);
+        opacity: 0;
+    }
+
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .question {
+        font-size: 25px;
+    }
+
+    .love {
+        font-size: 45px;
+    }
+
+    .message {
+        font-size: 19px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<!-- QUESTION SCREEN -->
+
+<div class="container" id="questionScreen">
+
+    <div class="card">
+
+        <div class="emoji">
+            💗
+        </div>
+
+        <h1>Hey Sanjana...</h1>
+
+        <p>
+            I have one very important question
+            for you.
+        </p>
+
+        <div class="question">
+            Will you marry me? 💍❤️
+        </div>
+
+        <div class="buttons">
+
+            <button id="yes"
+                    onclick="sayYes()">
+                YES ❤️
+            </button>
+
+            <button id="no"
+                    onclick="runAway()">
+                NO 😜
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- FINAL SCREEN -->
+
+<div class="container"
+     id="finalScreen">
+
+    <div class="card">
+
+        <div class="emoji">
+            🥹❤️
+        </div>
+
+        <div class="love">
+            I LOVE YOU
+            <br>
+            Sanjana ❤️
+        </div>
+
+        <p class="message">
+
+            From the bottom of my heart,
+            I just want you to know...
+
+            <br><br>
+
+            You mean more to me than words
+            can ever explain. ❤️
+
+            <br><br>
+
+            <strong>
+                — Reshiiii ❤️
+            </strong>
+
+        </p>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* NO BUTTON */
+
+const noButton =
+    document.getElementById("no");
+
+
+function runAway() {
+
+    const maxX =
+        window.innerWidth - noButton.offsetWidth - 20;
+
+    const maxY =
+        window.innerHeight - noButton.offsetHeight - 20;
+
+    const randomX =
+        Math.max(10, Math.random() * maxX);
+
+    const randomY =
+        Math.max(10, Math.random() * maxY);
+
+    noButton.style.position = "fixed";
+
+    noButton.style.left =
+        randomX + "px";
+
+    noButton.style.top =
+        randomY + "px";
+
+}
+
+
+/* Also run away when she gets close */
+
+noButton.addEventListener(
+    "mouseenter",
+    runAway
+);
+
+
+/* YES BUTTON */
+
+function sayYes() {
+
+    document.getElementById(
+        "questionScreen"
+    ).style.display = "none";
+
+    document.getElementById(
+        "finalScreen"
+    ).style.display = "flex";
+
+    startHearts();
+
+}
+
+
+/* FLOATING HEARTS */
+
+function startHearts() {
+
+    setInterval(function() {
+
+        const heart =
+            document.createElement("div");
+
+        heart.className = "heart";
+
+        const hearts = [
+            "❤️",
+            "💗",
+            "💕",
+            "💖",
+            "💓",
+            "💘"
+        ];
+
+        heart.innerHTML =
+            hearts[
+                Math.floor(
+                    Math.random() * hearts.length
+                )
+            ];
+
+        heart.style.left =
+            Math.random() * 100 + "vw";
+
+        heart.style.animationDuration =
+            (3 + Math.random() * 3) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(function() {
+
+            heart.remove();
+
+        }, 6000);
+
+    }, 300);
+
+}
+
+</script>
+
+</body>
+</html>
